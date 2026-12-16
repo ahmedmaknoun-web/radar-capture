@@ -1,3 +1,5 @@
+Honest status: preview is a simulation. MIT 2026.
+
 # Radar Capture
 
 **Radar Capture V3 — full source code, published publicly by Ahmed Maknoun under the MIT License.**
