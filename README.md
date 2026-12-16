@@ -1,12 +1,22 @@
 # Radar Capture
 
-**Full source code — published publicly by Ahmed Maknoun under the MIT License.**
+**Radar Capture V3 — full source code, published publicly by Ahmed Maknoun under the MIT License.**
+
+![Radar Capture preview](preview.png)
 
 Radar Capture is a defensive detection system written in Python and C++. It monitors an area divided into detection zones extending up to 4 km, recognises the shapes/signatures of detected objects, and detects jamming/interference affecting the radar signal. It is built for defensive awareness: detecting, classifying, and alerting — not for targeting or offensive use.
 
+## Preview and demo
+
+- **Preview:** [`preview.png`](preview.png)
+- **Demo video:** [Watch `demo.mp4`](demo.mp4)
+
 ## What is in this repository
 
-- `radar-capture-v2-private.zip` — the complete Radar Capture v2 source archive (Python and C++ source files). This is the full source release, not a demo or showcase.
+- `radar-capture-v3.zip` — the complete Radar Capture V3 source archive (Python and C++ source files). This is the latest full source release.
+- `preview.png` — preview image of Radar Capture.
+- `demo.mp4` — demo video of Radar Capture in action.
+- `radar-capture-v2-private.zip` — the previous Radar Capture v2 source archive.
 - `LICENSE` — the MIT License, Copyright (c) 2026 Ahmed Maknoun.
 - `README.md` — this explanation.
 
@@ -20,11 +30,11 @@ Radar Capture is a defensive detection system written in Python and C++. It moni
 
 ## Getting started
 
-1. Download `radar-capture-v2-private.zip` from this repository (or clone the repository and use the archive inside it).
+1. Download `radar-capture-v3.zip` from this repository (or clone the repository and use the archive inside it).
 2. Extract the archive:
 
    ```bash
-   unzip radar-capture-v2-private.zip
+   unzip radar-capture-v3.zip
    ```
 
 3. Open the extracted folder and follow the instructions included with the source. In general you will need:
@@ -36,17 +46,17 @@ Radar Capture is a defensive detection system written in Python and C++. It moni
 
 1. **Capture** — radar returns are captured continuously.
 2. **Zone mapping** — each return is mapped into the 4 km zone layout by range and sector.
-3. **Shape analysis** — the shape/signature of each return is analysed to classify the detection and filter clutter.
+3. **Shape analysis** — the shape/signature of each return is analysed to classify the detection and filter out noise.
 4. **Jamming check** — the signal is checked for jamming/interference; affected readings are flagged.
 5. **Alert** — classified detections and jamming events are reported so an operator can respond defensively.
 
 ## Intended use and responsibility
 
-Radar Capture is published for defensive, educational, and research use. Only operate radar equipment where you are legally allowed to do so, and comply with all local laws and radio-frequency regulations. You are responsible for how you deploy and use this software.
+Radar Capture is published for defensive, educational, and research use. Only operate radar equipment and software where you are legally allowed to do so, and use it responsibly to protect people and property.
 
 ## License
 
-MIT License — Copyright (c) 2026 Ahmed Maknoun. See the `LICENSE` file in this repository for the full text. You may use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of this software, provided the copyright and permission notices are included. The software is provided "as is", without warranty of any kind.
+MIT License — Copyright (c) 2026 Ahmed Maknoun. See the [`LICENSE`](LICENSE) file in this repository for the full text.
 
 ## Author
 
