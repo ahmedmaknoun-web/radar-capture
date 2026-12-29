@@ -1,0 +1,16 @@
+{
+  "building": {"name": "Protected Building", "x_m": 0, "y_m": 0},
+  "radar_radius_m": 4000,
+  "warning_radius_m": 2000,
+  "critical_radius_m": 500,
+  "floor": {
+    "columns": 12,
+    "rows": 8,
+    "tile_size_m": 0.5,
+    "origin_x_m": -3.0,
+    "origin_y_m": -2.0,
+    "pressure_threshold": 0.35
+  },
+  "authorized_shoe_tags": ["SHOE-FRIEND-001", "SHOE-FRIEND-002"],
+  "simulation_tick_seconds": 0.5
+}

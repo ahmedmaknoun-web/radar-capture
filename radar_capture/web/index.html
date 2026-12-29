@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Capture V3 — Defensive Perimeter Simulation</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Radar Capture <span class="v3">V3</span></h1>
+    <div class="sub">Defensive perimeter simulation &middot; 4 km zones &middot;
+      blue = authorized shoe tag &middot; red = unknown &middot; orange = vehicle</div>
+  </div>
+  <div id="statusbar">
+    <div class="stat"><span id="clock">T+0.0s</span><label>sim time</label></div>
+    <div class="stat"><span id="count-detected">0</span><label>detected</label></div>
+    <div class="stat"><span id="count-friend" class="blue">0</span><label>friend</label></div>
+    <div class="stat"><span id="count-unknown" class="red">0</span><label>unknown</label></div>
+    <div class="stat"><span id="jam-badge" class="badge ok">RF clear</span><label>jamming</label></div>
+  </div>
+</header>
+
+<section id="controls" class="card">
+  <button id="btn-play" title="Play / pause">⏸ Pause</button>
+  <button id="btn-step" title="Advance 1 second">Step +1s</button>
+  <button id="btn-reset" title="Restart scenario">↺ Reset</button>
+  <label>Speed
+    <select id="speed">
+      <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+      <option value="1" selected>1×</option><option value="2">2×</option>
+      <option value="4">4×</option><option value="8">8×</option>
+    </select>
+  </label>
+  <label>Scenario <select id="scenario"></select></label>
+  <span class="sep"></span>
+  <span class="small">Spawn:</span>
+  <button data-spawn="plane">▲ Plane</button>
+  <button data-spawn="drone">◆ Drone</button>
+  <button data-spawn="car">● Car</button>
+  <button data-spawn="friend">● Friend</button>
+  <button data-spawn="person">● Unknown</button>
+  <button id="btn-floorstep">Floor step</button>
+  <button id="btn-jammer">Toggle RF interference</button>
+  <span id="scenario-desc" class="small"></span>
+</section>
+
+<main>
+  <section class="card radar-card">
+    <canvas id="radar" width="920" height="920"></canvas>
+    <div id="legend">
+      <span><i class="shape triangle"></i>aircraft</span>
+      <span><i class="shape cube"></i>drone</span>
+      <span><i class="dot blue-bg"></i>friend (shoe tag)</span>
+      <span><i class="dot red-bg"></i>unknown person</span>
+      <span><i class="dot orange-bg"></i>vehicle</span>
+      <span class="small">click a track for details</span>
+    </div>
+  </section>
+
+  <aside>
+    <section class="card" id="detail-card">
+      <h2>Track details</h2>
+      <div id="track-detail" class="small">Click a track on the radar or in the table.</div>
+    </section>
+
+    <section class="card">
+      <h2>Tracks</h2>
+      <table id="tracks-table">
+        <thead><tr><th>ID</th><th>Type</th><th>Dist</th><th>Speed</th><th>Zone</th><th>Class</th></tr></thead>
+        <tbody id="tracks"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>RF jamming detection <span class="small">(receive-only)</span></h2>
+      <div id="jamming-panel" class="small">Waiting for first assessment…</div>
+    </section>
+
+    <section class="card">
+      <h2>Smart floor <span class="small">(sensor tiles, metres)</span></h2>
+      <canvas id="floor" width="520" height="360"></canvas>
+      <div class="small">Blue step = authorized shoe tag &middot; red = unknown footstep</div>
+    </section>
+
+    <section class="card" id="events-card">
+      <h2>Event / alert log</h2>
+      <div id="event-filters">
+        <select id="filter-level">
+          <option value="">all levels</option><option>info</option>
+          <option>detected</option><option>warning</option>
+          <option>critical</option><option>floor_step</option><option>error</option>
+        </select>
+        <select id="filter-category">
+          <option value="">all categories</option><option>system</option>
+          <option>track</option><option>zone</option><option>floor</option>
+          <option>jamming</option><option>scenario</option><option>control</option>
+        </select>
+        <input id="filter-text" type="search" placeholder="search…">
+        <button id="export-json">Export JSON</button>
+        <button id="export-csv">Export CSV</button>
+      </div>
+      <div id="event-stats" class="small"></div>
+      <ul id="events"></ul>
+    </section>
+  </aside>
+</main>
+<footer class="small">
+  Simulation only — no real radar transmission, no real sensors. Defensive
+  detection &amp; alerting concept. Event log persists to <code>logs/events.jsonl</code>.
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
