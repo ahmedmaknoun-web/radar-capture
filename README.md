@@ -1,5 +1,7 @@
 # Radar Capture V3
 
+**Project:** https://github.com/ahmedmaknoun-web/radar-capture
+
 A defensive perimeter-alerting **simulation** in **Python + C++17**,
 built around one idea: a protected building watches a modeled 4 km
 area for planes, drones and cars, while sensor-floor tiles and a shoe
