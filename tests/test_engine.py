@@ -1,6 +1,7 @@
 import unittest
 
 from radar_capture.engine import RadarEngine
+from radar_capture.models import Track
 
 
 class RadarEngineTests(unittest.TestCase):
@@ -49,6 +50,14 @@ class RadarEngineTests(unittest.TestCase):
         alerts = self.engine.tick(1)
         self.assertEqual(track.distance_m, 2000)
         self.assertEqual([alert.level for alert in alerts], ["warning"])
+
+    def test_spawn_skips_manually_taken_ids(self):
+        # Regression: spawn() used to generate PERSON-001 even when that id
+        # was already added manually, then fail on its own duplicate.
+        self.engine.add_track(Track("PERSON-001", "person", 10, 0))
+        spawned = self.engine.spawn("person", 20, 0)
+        self.assertNotEqual(spawned.track_id, "PERSON-001")
+        self.assertIn(spawned.track_id, self.engine.tracks)
 
     def test_demo_contains_all_target_types(self):
         self.engine.load_demo_scenario()
