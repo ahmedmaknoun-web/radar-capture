@@ -1,5 +1,10 @@
 # Radar Capture V3
 
+A defensive perimeter-alerting **simulation** in **Python + C++17**,
+built around one idea: a protected building watches a modeled 4 km
+area for planes, drones and cars, while sensor-floor tiles and a shoe
+"Capture" tag tell friends (blue) from unknown people (red).
+
 ## Honest status — read this first
 
 **This is a simulation only.** It does not detect real aircraft, drones,
@@ -109,9 +114,10 @@ Open <http://127.0.0.1:8765> after `python3 run_gui.py`:
   export the filtered view as **JSON or CSV**. Events also persist to
   `logs/events.jsonl` across restarts (see below).
 
-The GUI is vanilla HTML/CSS/JS served by the Python standard library —
-no build step, no CDN, works fully offline. It binds to `127.0.0.1`
-by default.
+The GUI is a local canvas served by the Python standard library —
+no build step, no CDN, works fully offline. It is a local display for
+the Python/C++ simulation, not a hosted web product. It binds to
+`127.0.0.1` by default.
 
 ## Scenarios
 
@@ -209,7 +215,7 @@ radar-capture-v3/
 │   ├── render.py           # PIL preview/video renderer (V3)
 │   ├── cpp_bridge.py       # bridge to the C++17 core
 │   ├── demo.py             # CLI demos
-│   └── web/                # index.html, app.js, style.css (offline)
+│   └── web/                # local GUI canvas assets (offline)
 ├── cpp/                    # C++17 Kalman tracker + jamming detector
 │   ├── include/radar_capture/  src/  tests/  benchmarks/
 ├── tests/                  # Python unittest suite
@@ -239,3 +245,21 @@ See [`docs/STATUS.md`](docs/STATUS.md) for the detailed honest-status
 table, [`docs/API.md`](docs/API.md) for the HTTP API and
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for how the pieces fit.
 Version history: [`CHANGELOG.md`](CHANGELOG.md).
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests   # 91 tests
+cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release
+cmake --build cpp/build && ctest --test-dir cpp/build --output-on-failure
+# 2 C++ test suites (tracker + jamming)
+```
+
+## Author
+
+**Ahmed Maknoun** — Tunisian student. Web development, databases,
+Python and C++, and AI systems.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).

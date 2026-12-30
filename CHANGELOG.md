@@ -1,6 +1,17 @@
 # Changelog
 
-## Unreleased — honest-status documentation
+## Unreleased
+
+- Fixed `RadarEngine.spawn()` failing with a duplicate-id error when a
+  manually added track already held the next generated id (e.g.
+  `PERSON-001`); it now skips taken ids. Regression test added
+  (91 Python tests total).
+- C++ build: warning flags are no longer passed to MSVC, and the
+  Python bridge's fallback build now compiles `jamming.cpp` too,
+  matching the CMake library.
+- Added `LICENSE` (MIT) and author/license sections to the README.
+
+## Honest-status documentation
 
 - Added an explicit honest-status table (✅ Implemented / 🎞 Simulation /
   💡 Idea — not implemented) at the top of `README.md` and in detail in
