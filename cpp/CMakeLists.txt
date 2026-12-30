@@ -9,7 +9,9 @@ endif()
 
 add_library(radar_tracker src/tracker.cpp src/jamming.cpp)
 target_include_directories(radar_tracker PUBLIC include)
-target_compile_options(radar_tracker PRIVATE -Wall -Wextra -Wpedantic)
+if(NOT MSVC)
+  target_compile_options(radar_tracker PRIVATE -Wall -Wextra -Wpedantic)
+endif()
 
 add_executable(radar_core_cli src/main.cpp)
 target_link_libraries(radar_core_cli PRIVATE radar_tracker)
@@ -21,7 +23,9 @@ add_test(NAME radar_tracker_tests COMMAND radar_tracker_tests)
 
 add_executable(radar_jamming_tests tests/test_jamming.cpp)
 target_link_libraries(radar_jamming_tests PRIVATE radar_tracker)
-target_compile_options(radar_jamming_tests PRIVATE -Wall -Wextra -Wpedantic)
+if(NOT MSVC)
+  target_compile_options(radar_jamming_tests PRIVATE -Wall -Wextra -Wpedantic)
+endif()
 add_test(NAME radar_jamming_tests COMMAND radar_jamming_tests)
 
 add_executable(radar_benchmark benchmarks/benchmark.cpp)
