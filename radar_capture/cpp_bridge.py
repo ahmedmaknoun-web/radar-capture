@@ -57,6 +57,7 @@ def ensure_built() -> Path:
             compiler, "-std=c++17", "-O2", "-Wall", "-Wextra",
             f"-I{PROTOTYPE_DIR / 'cpp' / 'include'}",
             str(PROTOTYPE_DIR / "cpp" / "src" / "tracker.cpp"),
+            str(PROTOTYPE_DIR / "cpp" / "src" / "jamming.cpp"),
             str(PROTOTYPE_DIR / "cpp" / "src" / "main.cpp"),
             "-o", str(DEFAULT_BINARY),
         ],

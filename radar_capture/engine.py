@@ -128,8 +128,13 @@ class RadarEngine:
         source: str = "simulation",
     ) -> Track:
         kind = track_kind(kind)  # type: ignore[assignment]
+        # Skip ids already taken by manually added tracks (add_track), so
+        # spawn() never fails with a duplicate-id error it created itself.
+        track_id = f"{kind.upper()}-{next(self._ids):03d}"
+        while track_id in self.tracks:
+            track_id = f"{kind.upper()}-{next(self._ids):03d}"
         track = Track(
-            track_id=f"{kind.upper()}-{next(self._ids):03d}",
+            track_id=track_id,
             kind=kind,
             x_m=x_m, y_m=y_m, vx_mps=vx_mps, vy_mps=vy_mps,
             altitude_m=altitude_m, shoe_tag_id=shoe_tag_id, source=source,
